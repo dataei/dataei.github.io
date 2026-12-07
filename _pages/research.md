@@ -17,7 +17,7 @@ Language models now write out their reasoning, and people increasingly use that 
   <a class="research-finding" href="{{ '/projects/scenario-reasoner/' | relative_url }}">
     <span class="research-finding-kicker">IEEE ITSC 2025 · co-first author</span>
     <h3>Benchmark scores can hide a wrong answer key</h3>
-    <p>We tested how a language model reasons about real driving scenarios. Reading its reasoning, not only its scores, showed consistent failure modes, and running a judge on the benchmark&rsquo;s own reference answers surfaced one that contradicted its scenario.</p>
+    <p>We tested how a language model reasons about real driving scenarios. Reading its reasoning, not only its scores, showed consistent failure modes, and grading the benchmark&rsquo;s own reference answers showed that four of the fifteen were inconsistent with their own scenarios.</p>
     <span class="research-finding-more">Cruzway Scenario Reasoner <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
   </a>
   <a class="research-finding" href="{{ '/projects/cot-watchdog/' | relative_url }}">

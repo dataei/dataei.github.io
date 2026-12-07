@@ -99,7 +99,7 @@ snapshots:
     caption: "On the flight deck during an aircraft tour at Point Mugu"
   - image: assets/img/photos/immix-team.jpg
     alt: "Seven people in Immix caps standing outside an office building"
-    caption: "With the Immix BioPharma team"
+    caption: "With the Immix Biopharma team"
   - image: assets/img/slugbotics/slugbotics-arm.jpg
     alt: "A red 3D-printed robot arm on a green base, held open to show a servo inside one joint"
     caption: "The Slugbotics arm with a joint cover off"
@@ -118,9 +118,9 @@ social: true # includes social icons at the bottom of the page
 
 I'm a senior in Robotics Engineering at UC Santa Cruz, working where natural language processing meets AI reliability. My research starts from a simple question: when an AI system explains its reasoning, how do we know the explanation is true? I study how language models reason, where that reasoning breaks down, and how to build monitors that check an AI agent's claims against evidence before it acts.
 
-I'm co-first author of an [IEEE ITSC 2025 paper](/publications/) with Ishaan Paranjape and Prof. Jim Whitehead. We built an LLM system that reasons about real driving scenarios, and along the way found that the benchmark's own reference answers were not always consistent with the scenario data. I presented the work in Gold Coast, Australia, and it is now the basis of my senior thesis. In 2026 I led the three-person team behind [CoT Watchdog](/projects/cot-watchdog/), an on-device monitor that reads an agent's chain of thought in real time and pauses for a human when the reasoning drifts.
+I'm co-first author of an [IEEE ITSC 2025 paper](/publications/) with Ishaan Paranjape and Prof. Jim Whitehead. We built an LLM system that reasons about real driving scenarios, and along the way found that four of the benchmark's fifteen reference answers were inconsistent with their own scenario data. I presented the work in Gold Coast, Australia, and it is now the basis of my senior thesis. In 2026 I led the three-person team behind [CoT Watchdog](/projects/cot-watchdog/), an on-device monitor that reads an agent's chain of thought in real time and pauses for a human when the reasoning drifts.
 
-I also like building things that have to work outside a notebook. At the Naval Air Warfare Center Weapons Division I built [Game of Drones](/projects/game-of-drones/), a software-defined-radio training system with machine-learning anomaly detection. At Immix BioPharma I was the sole engineer on a logistics platform for CAR-T cell therapy clinical trials. Before that I was a Break Through Tech AI/ML Fellow at Cornell Tech and managed the [Slugbotics autonomous arm team](/projects/slugbotics-arm/) as it grew from under 10 members to more than 60.
+I also like building things that have to work outside a notebook. At the Naval Air Warfare Center Weapons Division I built the software-defined-radio layer for [Game of Drones](/projects/game-of-drones/), a hands-on training setup, including machine-learning anomaly detection for radio signals. At Immix Biopharma I was the sole engineer on a logistics platform for CAR-T cell therapy clinical trials. Before that I was a Break Through Tech AI/ML Fellow at Cornell Tech and managed the [Slugbotics autonomous arm team](/projects/slugbotics-arm/) as it grew from under 10 members to more than 60.
 
 I'm a first-generation college student, and I care about bringing more people into engineering. I've run weekly workshops, mentored newer students, and taught a hands-on radio-frequency lesson to 40 high school students at a Navy STEM camp.
 

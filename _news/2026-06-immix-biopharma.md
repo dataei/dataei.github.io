@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Joined Immix BioPharma as an AI Engineer Intern to build NXC Scheduler, a logistics platform for <span class="nowrap">CAR-T</span> cell therapy clinical trials.
+Joined Immix Biopharma as an AI Engineer Intern to build NXC Scheduler, a logistics platform for <span class="nowrap">CAR-T</span> cell therapy clinical trials.
