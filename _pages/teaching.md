@@ -11,9 +11,9 @@ nav_order: 5
   <div class="teaching-card">
     <span class="teaching-card-icon"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i></span>
     <div class="teaching-card-body">
-      <h3>Grader, AM 10: Linear Algebra for Engineers</h3>
+      <h3>Reader, AM 10: Linear Algebra for Engineers</h3>
       <p class="teaching-card-meta">UC Santa Cruz · Fall 2026</p>
-      <p>I grade coursework for UC Santa Cruz&rsquo;s linear algebra course for engineers, a course I once took myself.</p>
+      <p>I grade coursework for UC Santa Cruz&rsquo;s linear algebra course for engineers, a class of 270 students that I once took myself.</p>
     </div>
   </div>
 
@@ -23,7 +23,10 @@ nav_order: 5
       <h3>Hands-on radio lesson, SAME/Navy STEM Engineering and Construction Camp</h3>
       <p class="teaching-card-meta">Naval Air Warfare Center Weapons Division, Point Mugu · July 2025</p>
       <p>I designed and taught a hands-on lesson on software-defined radio and jamming for 40 high school students, as part of the camp&rsquo;s drone disaster-response scenario. The lesson grew out of my <a href="{{ '/projects/game-of-drones/' | relative_url }}">Game of Drones</a> internship project.</p>
-      <p><a href="https://www.dvidshub.net/news/544182/same-navy-stem-camp-brings-future-engineers-nawcwd">Read the U.S. Navy story</a> · <a href="https://www.dvidshub.net/image/9226274/same-navy-stem-camp-brings-future-engineers-nawcwd">Photo from the lesson</a></p>
+      <p><a href="https://www.dvidshub.net/news/544182/same-navy-stem-camp-brings-future-engineers-nawcwd">Read the U.S. Navy story</a>, also on <a href="https://www.linkedin.com/pulse/same-navy-stem-camp-brings-future-engineers-nawcwd-nawcwd-qkh4e/">NAWCWD&rsquo;s LinkedIn</a></p>
+    </div>
+    <div class="teaching-card-photo">
+      {% include figure.liquid path="assets/img/photos/navy-stem-camp-lesson.jpg" class="img-fluid rounded" zoomable=true sizes="(min-width: 768px) 260px, 95vw" alt="Denise smiling and holding a two-way radio while talking with students at the camp" caption='<a href="https://www.dvidshub.net/image/9226274/same-navy-stem-camp-brings-future-engineers-nawcwd">U.S. Navy photo</a> by Michael Smith' %}
     </div>
   </div>
 

@@ -14,6 +14,8 @@ Every push to `main` runs the **Deploy site** workflow, which builds the site an
 | Project pages and cards                            | `_projects/` (`featured: true` puts a project on the home page)                           |
 | CV                                                 | `assets/json/resume.json`                                                                 |
 | Teaching page                                      | `_pages/teaching.md`                                                                      |
+| Results chart on the spiking-networks page         | `_data/snn_results.yml` (the chart and its table are both drawn from this file)           |
+| Resume and talk slides                             | `assets/pdf/`                                                                             |
 | Social links                                       | `_data/socials.yml`                                                                       |
 | Repositories page                                  | `_data/repositories.yml`                                                                  |
 | Site title, description, link-preview image        | `_config.yml`                                                                             |
@@ -31,12 +33,15 @@ Every push to `main` runs the **Deploy site** workflow, which builds the site an
 
 **A photo.** Put it in `assets/img/photos/` and add it to the `snapshots` list in `_pages/about.md` (`wide: true` gives a landscape photo two columns). Strip location data first, for example with `convert in.jpg -auto-orient -strip -resize '1600x1600>' out.jpg`.
 
-**A resume PDF.** Put it in `assets/pdf/` and add `cv_pdf: your-file.pdf` to the header of `_pages/cv.md`. A download button appears on the CV page.
+**A new resume PDF.** Replace `assets/pdf/Denise_Ataei_Resume.pdf`, or add a file and point `cv_pdf` at it in the header of `_pages/cv.md`. That is the file behind the "Résumé (PDF)" button on the CV page. Everything in this repository is public, so use a copy without a phone number or home address.
+
+**A chart.** The chart on the spiking-networks page is `_includes/snn_results.liquid`, styled under `.viz` in `_sass/_custom.scss`. It reads its numbers from `_data/snn_results.yml`, so changing a result there updates the bars, the hover readout, and the table together.
 
 ## Notes
 
 - The blog still exists at `/blog/` but is hidden from the menu. Set `nav: true` in `_pages/blog.md` to bring it back.
 - The home page layout is `_layouts/about.liquid`. Its extra sections are small includes: `highlights.liquid`, `focus_areas.liquid`, `featured_projects.liquid`, and `snapshots.liquid`.
-- The project cover graphics in `assets/img/projects/` are illustrations, not results.
+- The project cover graphics in `assets/img/projects/` are illustrations, not results. The two `scenario-reasoner-fig` images are the exception: they are figures from the ITSC paper.
+- The talk slides in `assets/pdf/` are a slides-only copy, without speaker notes and without the acknowledgements slide.
 - `CUSTOMIZE.md`, `INSTALL.md`, and `FAQ.md` are the theme's own documentation and cover everything else.
 - Formatting is checked with Prettier on every pull request. Run `npx prettier . --write` before committing if the check fails.

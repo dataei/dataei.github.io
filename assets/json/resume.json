@@ -29,9 +29,9 @@
       "institution": "University of California, Santa Cruz",
       "url": "https://www.ucsc.edu/",
       "area": "Senior thesis on the reliability of language-model reasoning, advised by Prof. Jim Whitehead",
-      "studyType": "B.S. in Robotics Engineering",
+      "studyType": "B.S. in Robotics Engineering (machine learning, perception, and control focus)",
       "startDate": "2023-09",
-      "endDate": "2027",
+      "endDate": "2027-06",
       "courses": [
         "College Scholars Award recipient (2023 to present)",
         "Coursework includes mechatronics, signals and systems, and brain-inspired machine learning"
@@ -40,16 +40,30 @@
   ],
   "work": [
     {
+      "name": "KRML, independent community radio",
+      "position": "AI Engineer Intern",
+      "url": "",
+      "location": "Monterey Bay, CA",
+      "startDate": "2026-11",
+      "endDate": "",
+      "summary": "",
+      "highlights": [
+        "Building a language-model system that turns one interview with a local organization into a newsletter article, social posts, and a 30-second radio script"
+      ]
+    },
+    {
       "name": "Immix BioPharma",
       "position": "AI Engineer Intern",
       "url": "https://immixbio.com/",
       "startDate": "2026-06",
       "endDate": "2026-10",
-      "summary": "Sole engineer on NXC Scheduler, a logistics platform for CAR-T cell therapy clinical trials.",
+      "summary": "Sole engineer on NXC Scheduler, a production platform for <span class=\"nowrap\">CAR-T</span> cell therapy clinical-trial logistics.",
       "highlights": [
-        "Designed and built the scheduling platform end to end as the only engineer on the project",
-        "Took it into production use for the company's clinical-trial cell therapy logistics"
-      ]
+        "Designed and led end-to-end development of the platform, which coordinates cell therapy logistics across hospital sites, manufacturing, couriers, and sponsor quality assurance",
+        "Built an OCR and machine-learning document pipeline with human-in-the-loop validation, automated anomaly detection, and cross-document patient identity checks",
+        "Protected workflow integrity with server-side state gating and audit logging for regulatory traceability, delivered on Azure with fine-grained access control and CI/CD that runs unit, integration, end-to-end, accessibility, and security tests"
+      ],
+      "location": "Los Angeles, CA"
     },
     {
       "name": "Naval Air Warfare Center Weapons Division (NAWCWD)",
@@ -62,6 +76,8 @@
       "highlights": [
         "Developed an easy-to-use GUI on an ADALM-Pluto SDR that demonstrates jamming of two-way radios, a turret, and sensors in a controlled test setup",
         "Built a spectrum anomaly detector: FFT capture, per-bin z-score normalization, a PyTorch autoencoder, and ONNX deployment with live alerts in the GUI",
+        "Designed the interface to keep an operator in control, linking model outputs to human oversight with override logic for high-uncertainty cases",
+        "Stress-tested the models under adversarial noise and spoofed signals, and documented the thresholds at which they fail",
         "Presented the project to NAWCWD chief engineers at the end of the internship",
         "Designed and taught a hands-on radio-frequency jamming lesson for 40 high school students at the SAME/Navy STEM Camp, featured in a U.S. Navy news story"
       ]
@@ -76,6 +92,7 @@
       "highlights": [
         "Co-first author of an IEEE ITSC 2025 paper on how language models reason about autonomous-vehicle test scenarios",
         "Built Cruzway Scenario Reasoner, which combines chain-of-thought prompting with PDDL planning and scores answers with LLM judges on the WOMD-Reasoning dataset",
+        "Characterized hallucination and world-state inconsistency as the main failure modes, using adversarial prompts that stress reasoning about space, time, and the state of other agents",
         "Went from first experiments to a submitted paper in about three months, then presented the work at ITSC 2025 in Gold Coast, Australia"
       ]
     },
@@ -86,7 +103,11 @@
       "startDate": "2024-06",
       "endDate": "2025-02",
       "summary": "",
-      "highlights": []
+      "highlights": [
+        "Built adversarial evaluation harnesses for multimodal sensor-fusion models",
+        "Found systematic confidence miscalibration, a deployment risk that standard benchmarks did not show",
+        "Used saliency methods to trace how failures spread across the fused sensor inputs"
+      ]
     }
   ],
   "publications": [
@@ -117,10 +138,10 @@
   "volunteer": [
     {
       "organization": "UC Santa Cruz, Applied Mathematics",
-      "position": "Grader, AM 10: Linear Algebra for Engineers",
+      "position": "Reader, AM 10: Linear Algebra for Engineers",
       "url": "",
       "startDate": "2026-10",
-      "summary": "",
+      "summary": "Grading for a course of 270 students.",
       "highlights": []
     },
     {
@@ -144,7 +165,9 @@
       "icon": "fa-solid fa-brain",
       "keywords": [
         "PyTorch, TensorFlow, scikit-learn",
-        "Model evaluation and robustness testing",
+        "Adversarial robustness testing and failure-mode analysis",
+        "Confidence calibration",
+        "Explainability (saliency and attribution)",
         "Autoencoders and anomaly detection",
         "ONNX export and on-device inference",
         "Spiking neural networks (snnTorch)"
@@ -155,9 +178,10 @@
       "level": "",
       "icon": "fa-solid fa-comments",
       "keywords": [
+        "LLM evaluation and LLM-as-judge scoring",
         "Chain-of-thought prompting and analysis",
-        "LLM-as-judge evaluation",
         "Reasoning monitors for agents",
+        "Human-in-the-loop design",
         "Sentence embeddings",
         "PDDL planning"
       ]
@@ -168,10 +192,16 @@
       "icon": "fa-solid fa-tower-broadcast",
       "keywords": [
         "Software-defined radio (ADALM-Pluto, GNU Radio)",
-        "Spectrum analysis and FFT pipelines",
+        "Signal processing and FFT pipelines",
         "Computer vision (OpenCV)",
-        "LiDAR, RADAR, and GPS/IMU fusion"
+        "Multimodal sensor fusion: LiDAR, RADAR, GPS/IMU"
       ]
+    },
+    {
+      "name": "Software and cloud",
+      "level": "",
+      "icon": "fa-solid fa-cloud",
+      "keywords": ["Node.js and PostgreSQL", "Azure, Microsoft Entra, Graph API", "CI/CD with automated testing"]
     },
     {
       "name": "Embedded and hardware",

@@ -12,6 +12,7 @@ featured: true
 
 <p class="project-links">
   <a href="https://ishaan95.github.io/assets/Enhancing_Test_Scenario_Reasoning_in_Language_Models_Final_final2.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Paper</a>
+  <a href="{{ '/assets/pdf/ataei-itsc2025-slides.pdf' | relative_url }}"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i> Talk slides</a>
   <a href="https://github.com/AugmentedDesignLab/CarPlanningProblemGen"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
 </p>
 
@@ -26,6 +27,16 @@ Cruzway Scenario Reasoner is a set of prompting methods for answering questions 
 - **Chain-of-thought prompting** with few-shot examples, plus long and short negative prompts that tell the model what to avoid.
 - **Model-based planning.** The model writes a PDDL domain and problem for the scenario, a syntax checker validates them, and a symbolic planner solves the problem.
 - **LLM-as-a-judge evaluation.** One judge grades each answer against the reference answer, and another checks how well the generated PDDL covers the scenario.
+
+<div class="paper-figures">
+  <div class="paper-figure">
+    {% include figure.liquid path="assets/img/projects/scenario-reasoner-fig1.png" class="img-fluid" zoomable=true sizes="(min-width: 768px) 360px, 95vw" alt="Flow diagram from the paper: a chain-of-thought prompt goes to GPT-4o-mini, a DeepSeek-V3 judge grades the answer against the ground truth, and the judge's feedback returns as a negative prompt" %}
+  </div>
+  <div class="paper-figure">
+    {% include figure.liquid path="assets/img/projects/scenario-reasoner-fig2.png" class="img-fluid" zoomable=true sizes="(min-width: 768px) 510px, 95vw" alt="Flow diagram from the paper: dataset preprocessing feeds PDDL action, domain, and problem generation, followed by a VAL syntax check, a planner, and an LLM judge that scores consistency and coverage" %}
+  </div>
+</div>
+<p class="paper-figures-caption">Figures 1 and 2 of the paper. Left: the chain-of-thought route, where the judge&rsquo;s feedback comes back as a negative prompt. Right: the planning route, which generates PDDL, checks its syntax, and hands it to a planner. &copy; 2025 IEEE.</p>
 
 ## How we tested it
 
@@ -44,4 +55,4 @@ That last finding changed how I think about evaluation. An aggregate score treat
 
 ## Paper
 
-<p class="project-reference">D. Ataei†, I. Paranjape†, and J. Whitehead. <em>Enhancing Autonomous Vehicle Test Scenario Reasoning in Language Models.</em> 2025 IEEE 28th International Conference on Intelligent Transportation Systems (ITSC), Gold Coast, Australia, November 2025. <span class="project-reference-note">† Equal contribution.</span></p>
+<p class="project-reference">D. Ataei†, I. Paranjape†, and J. Whitehead. <em>Enhancing Autonomous Vehicle Test Scenario Reasoning in Language Models.</em> 2025 IEEE 28th International Conference on Intelligent Transportation Systems (ITSC), Gold Coast, Australia, November 2025. <span class="project-reference-note">† Equal contribution.</span> <a href="{{ '/assets/pdf/ataei-itsc2025-slides.pdf' | relative_url }}">Slides from the talk (PDF)</a>.</p>

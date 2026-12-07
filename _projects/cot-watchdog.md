@@ -12,7 +12,8 @@ featured: true
 
 <p class="project-links">
   <a href="https://github.com/dataei/cot-watchdog"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
-  <a href="https://devpost.com/software/cot-watchdog"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Devpost</a>
+  <a href="https://devpost.com/software/cot-watchdog"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Devpost</a>
+  <a href="#demo"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Demo video</a>
 </p>
 
 If agents reason in human language, can we monitor that reasoning before we trust the action? CoT Watchdog is a working answer to that question. It reads an autonomous agent's chain of thought as it is produced, looks for three kinds of failure, and stops the agent for a human decision when something looks wrong.
@@ -37,6 +38,12 @@ If agents reason in human language, can we monitor that reasoning before we trus
     <h3 class="focus-area-title">Confidence miscalibration</h3>
     <p class="focus-area-text">Tracks hedging language through the reasoning trace and flags answers that sound far more certain than the reasoning behind them.</p>
   </div>
+</div>
+
+<h2 id="demo">Demo</h2>
+
+<div class="project-video">
+  {% include video.liquid path="https://www.youtube.com/embed/veOT-nq51JQ" title="CoT Watchdog demo video" caption="The demo video from our hackathon submission." %}
 </div>
 
 ## A human stays in the loop

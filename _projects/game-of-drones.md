@@ -93,7 +93,15 @@ Documentation for newer SDR tooling was thin, GNU Radio needed Radioconda to run
 
 ## Teaching with it
 
-In July 2025 I turned the project into a hands-on lesson for 40 high school students at the SAME/Navy STEM Engineering and Construction Camp, where it became part of the camp's drone disaster-response scenario. The U.S. Navy [wrote about the camp](https://www.dvidshub.net/news/544182/same-navy-stem-camp-brings-future-engineers-nawcwd). More on the [teaching page]({{ '/teaching/' | relative_url }}).
+<div class="project-aside">
+  <div class="project-aside-text">
+    <p>In July 2025 I turned the project into a hands-on lesson for 40 high school students at the SAME/Navy STEM Engineering and Construction Camp, where it became part of the camp&rsquo;s drone disaster-response scenario. The point was for students to see how signal interference can throw off coordination in the middle of a mission.</p>
+    <p>The U.S. Navy <a href="https://www.dvidshub.net/news/544182/same-navy-stem-camp-brings-future-engineers-nawcwd">wrote about the camp</a>, and the story is also on <a href="https://www.linkedin.com/pulse/same-navy-stem-camp-brings-future-engineers-nawcwd-nawcwd-qkh4e/">NAWCWD&rsquo;s LinkedIn</a>. More on the <a href="{{ '/teaching/' | relative_url }}">teaching page</a>.</p>
+  </div>
+  <div class="project-aside-photo">
+    {% include figure.liquid path="assets/img/photos/navy-stem-camp-lesson.jpg" class="img-fluid rounded z-depth-1" zoomable=true sizes="(min-width: 768px) 380px, 95vw" alt="Denise smiling and holding a two-way radio while talking with students at the camp" caption='Explaining radio jamming to campers. <a href="https://www.dvidshub.net/image/9226274/same-navy-stem-camp-brings-future-engineers-nawcwd">U.S. Navy photo</a> by Michael Smith.' %}
+  </div>
+</div>
 
 ## Around Point Mugu
 

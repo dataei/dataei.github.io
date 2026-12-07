@@ -7,7 +7,7 @@ importance: 3
 category: engineering
 ---
 
-<p class="project-meta">Digital design project · UC Santa Cruz · built on the Tiny Tapeout template</p>
+<p class="project-meta">Course project · ECE 110: Brain-Inspired Machine Learning, UC Santa Cruz · built on the Tiny Tapeout template</p>
 
 <p class="project-links">
   <a href="https://github.com/dataei/tt09-verilog-ece110-proj"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
