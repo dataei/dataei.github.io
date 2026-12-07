@@ -1,0 +1,202 @@
+{% comment %}
+  Rate coding vs. temporal coding, drawn from _data/snn_results.yml.
+  The chart, its hover readout, and the table underneath all come from that one file.
+  Styles live under ".viz" in _sass/_custom.scss.
+{% endcomment %}
+{% assign results = site.data.snn_results %}
+<figure class="viz" data-viz aria-labelledby="snn-results-title">
+  <div class="viz-head">
+    <div class="viz-heading">
+      <p class="viz-title" id="snn-results-title">{{ results.title }}</p>
+      <p class="viz-subtitle">{{ results.subtitle }}</p>
+    </div>
+    <ul class="viz-legend" aria-label="Legend">
+      <li><span class="viz-key viz-key--ref" aria-hidden="true"></span>{{ results.series.rate }}</li>
+      <li><span class="viz-key viz-key--main" aria-hidden="true"></span>{{ results.series.temporal }}</li>
+    </ul>
+  </div>
+
+  <div class="viz-panels">
+    {% for measure in results.measures %}
+      <section class="viz-panel" aria-label="{{ measure.title }}">
+        <div class="viz-panel-head">
+          <p class="viz-panel-title">{{ measure.title }}</p>
+          <p class="viz-panel-hint">{{ measure.hint }}</p>
+        </div>
+        <div class="viz-plot">
+          <div class="viz-rows">
+            <div class="viz-grid" aria-hidden="true">
+              {% for tick in measure.ticks %}
+                <span style="--x: {{ tick.at | times: 100.0 | divided_by: measure.max }}"></span>
+              {% endfor %}
+            </div>
+            {% for row in results.datasets %}
+              {% assign rate_text = row.rate[measure.key] %}
+              {% assign temporal_text = row.temporal[measure.key] %}
+              {% assign rate_num = rate_text | remove: '≈' | remove: ',' | plus: 0 %}
+              {% assign temporal_num = temporal_text | remove: '≈' | remove: ',' | plus: 0 %}
+              {% if measure.format == 'thousands' %}
+                {% assign tip_label = temporal_num | divided_by: 1000.0 | round: 1 | append: 'K' %}
+              {% elsif measure.format == 'percent' %}
+                {% assign tip_label = temporal_num | round: 1 | append: '%' %}
+              {% else %}
+                {% assign tip_label = temporal_num | round: 1 %}
+              {% endif %}
+              <div
+                class="viz-row"
+                role="img"
+                tabindex="0"
+                aria-label="{{ row.name }}, {{ measure.title | downcase }}. {{ results.series.rate }}: {{ rate_text }}{{ measure.suffix }}. {{ results.series.temporal }}: {{ temporal_text }}{{ measure.suffix }}."
+                data-title="{{ row.name }}"
+                data-ref="{{ rate_text }}{{ measure.suffix }}"
+                data-main="{{ temporal_text }}{{ measure.suffix }}"
+              >
+                <span class="viz-row-label" aria-hidden="true">{{ row.name }}</span>
+                <span class="viz-bar-line" aria-hidden="true">
+                  <span class="viz-bar viz-bar--ref" style="--v: {{ rate_num | times: 100.0 | divided_by: measure.max }}"></span>
+                </span>
+                <span class="viz-bar-line" aria-hidden="true">
+                  <span class="viz-bar viz-bar--main" style="--v: {{ temporal_num | times: 100.0 | divided_by: measure.max }}"></span>
+                  <span class="viz-bar-value">{{ tip_label }}</span>
+                </span>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="viz-axis" aria-hidden="true">
+            {% for tick in measure.ticks %}
+              <span style="--x: {{ tick.at | times: 100.0 | divided_by: measure.max }}">{{ tick.label }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+
+  <div class="viz-tip" hidden>
+    <p class="viz-tip-title"></p>
+    <p class="viz-tip-row">
+      <span class="viz-tip-key viz-tip-key--ref"></span><strong class="viz-tip-value"></strong
+      ><span class="viz-tip-name">{{ results.series.rate }}</span>
+    </p>
+    <p class="viz-tip-row">
+      <span class="viz-tip-key viz-tip-key--main"></span><strong class="viz-tip-value"></strong
+      ><span class="viz-tip-name">{{ results.series.temporal }}</span>
+    </p>
+  </div>
+
+  <figcaption class="viz-note">{{ results.note }}</figcaption>
+
+  <details class="viz-data">
+    <summary>Show the numbers as a table</summary>
+    <div class="viz-table-wrap">
+      <table class="viz-table">
+        <thead>
+          <tr>
+            <th scope="col">Dataset</th>
+            <th scope="col">Coding</th>
+            <th scope="col">Setting</th>
+            {% for measure in results.measures %}
+              <th scope="col" class="viz-num">{{ measure.column }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in results.datasets %}
+            <tr>
+              <th scope="row" rowspan="2">{{ row.name }}</th>
+              <td>{{ results.series.rate }}</td>
+              <td>{{ row.rate.setting }}</td>
+              {% for measure in results.measures %}
+                <td class="viz-num">
+                  {{ row.rate[measure.key] }}
+                  {%- if measure.format == 'percent' -%}%{%- endif -%}
+                </td>
+              {% endfor %}
+            </tr>
+            <tr>
+              <td>{{ results.series.temporal }}</td>
+              <td>{{ row.temporal.setting }}</td>
+              {% for measure in results.measures %}
+                <td class="viz-num">
+                  {{ row.temporal[measure.key] }}
+                  {%- if measure.format == 'percent' -%}%{%- endif -%}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-note">
+      λ is the weight of a penalty on output spikes in the training loss. T<sub>on</sub> is the time step at which the correct output neuron is
+      trained to fire.
+    </p>
+  </details>
+</figure>
+
+<script>
+  /* Hover and keyboard readout for charts marked with data-viz. Without JavaScript the chart and its table still work. */
+  (function () {
+    var figures = document.querySelectorAll('[data-viz]');
+    Array.prototype.forEach.call(figures, function (figure) {
+      var tip = figure.querySelector('.viz-tip');
+      var rows = Array.prototype.slice.call(figure.querySelectorAll('.viz-row'));
+      if (!tip || !rows.length) return;
+      var title = tip.querySelector('.viz-tip-title');
+      var values = tip.querySelectorAll('.viz-tip-value');
+
+      function fill(row) {
+        title.textContent = row.getAttribute('data-title');
+        values[0].textContent = row.getAttribute('data-ref');
+        values[1].textContent = row.getAttribute('data-main');
+      }
+
+      function place(x, y) {
+        var box = figure.getBoundingClientRect();
+        tip.hidden = false;
+        var left = Math.min(Math.max(x - box.left + 14, 8), box.width - tip.offsetWidth - 8);
+        var top = y - box.top - tip.offsetHeight - 12;
+        if (top < 8) top = y - box.top + 20;
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+
+      function hide() {
+        tip.hidden = true;
+      }
+
+      rows.forEach(function (row, index) {
+        /* One tab stop for the whole chart; the arrow keys move between rows. */
+        row.tabIndex = index === 0 ? 0 : -1;
+        row.addEventListener('pointermove', function (event) {
+          fill(row);
+          place(event.clientX, event.clientY);
+        });
+        row.addEventListener('pointerleave', hide);
+        row.addEventListener('focus', function () {
+          var box = row.getBoundingClientRect();
+          fill(row);
+          place(box.left + box.width / 2, box.top);
+        });
+        row.addEventListener('blur', hide);
+      });
+
+      figure.addEventListener('keydown', function (event) {
+        var current = rows.indexOf(document.activeElement);
+        if (current < 0) return;
+        var next = current;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = current + 1;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = current - 1;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = rows.length - 1;
+        else if (event.key === 'Escape') return hide();
+        else return;
+        event.preventDefault();
+        next = Math.max(0, Math.min(rows.length - 1, next));
+        rows[current].tabIndex = -1;
+        rows[next].tabIndex = 0;
+        rows[next].focus();
+      });
+    });
+  })();
+</script>

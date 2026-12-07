@@ -1,0 +1,12 @@
+{% comment %}
+  Row of headline numbers on the home page.
+  Edit the `highlights` list in the front matter of _pages/about.md.
+{% endcomment %}
+<div class="home-highlights">
+  {% for item in page.highlights %}
+    <div class="home-highlight">
+      <span class="home-highlight-figure">{{ item.figure }}</span>
+      <span class="home-highlight-label">{{ item.label }}</span>
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,13 @@
+{% comment %}
+  Research-focus tiles on the home page.
+  Edit the `focus_areas` list in the front matter of _pages/about.md.
+{% endcomment %}
+<div class="focus-areas">
+  {% for area in page.focus_areas %}
+    <div class="focus-area">
+      <span class="focus-area-icon"><i class="{{ area.icon }}" aria-hidden="true"></i></span>
+      <h3 class="focus-area-title">{{ area.title }}</h3>
+      <p class="focus-area-text">{{ area.text }}</p>
+    </div>
+  {% endfor %}
+</div>

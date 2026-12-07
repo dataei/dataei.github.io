@@ -1,0 +1,25 @@
+{% comment %}
+  Photo strip on the home page.
+  Edit the `snapshots` list in the front matter of _pages/about.md.
+  A photo with `wide: true` takes two columns, which suits landscape photos.
+{% endcomment %}
+<div class="snapshots">
+  {% for shot in page.snapshots %}
+    {% if shot.wide %}
+      {% assign shot_sizes = '(min-width: 930px) 450px, 95vw' %}
+    {% else %}
+      {% assign shot_sizes = '(min-width: 930px) 220px, 45vw' %}
+    {% endif %}
+    <div class="snapshot{% if shot.wide %} snapshot-wide{% endif %}">
+      {%
+        include figure.liquid
+        path=shot.image
+        alt=shot.alt
+        caption=shot.caption
+        class="snapshot-img"
+        sizes=shot_sizes
+        zoomable=true
+      %}
+    </div>
+  {% endfor %}
+</div>

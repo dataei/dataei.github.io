@@ -1,0 +1,75 @@
+# Results from "Evaluating Temporal Coding in Convolutional Spiking Neural Networks
+# Across MNIST, DVSGesture, SHD, and SSC Datasets" (Denise Ataei and Paul Lee, March 17, 2026).
+#
+# The chart and the table on /projects/temporal-snn/ are both drawn from this file
+# by _includes/snn_results.liquid, so they always agree. Values are written the way
+# they appear in the results table of the presentation. To update the chart, edit them here.
+
+title: Temporal coding answers sooner and spikes less, at a cost in accuracy
+subtitle: Rate coding and first-spike temporal coding on four datasets, with 25 time steps per input
+
+series:
+  rate: Rate coding
+  temporal: Temporal coding
+
+note: >-
+  Results as reported in our final presentation (March 2026). Rate coding reads its answer from the whole window, so its time to decision is
+  always 25 steps. The spike count for rate coding on MNIST is approximate.
+
+# One panel per measure. "max" is the right-hand end of the axis.
+measures:
+  - key: accuracy
+    title: Accuracy
+    hint: higher is better
+    column: Accuracy
+    suffix: "%"
+    format: percent
+    max: 100
+    ticks:
+      - { at: 0, label: "0%" }
+      - { at: 25, label: "25%" }
+      - { at: 50, label: "50%" }
+      - { at: 75, label: "75%" }
+      - { at: 100, label: "100%" }
+  - key: ttd
+    title: Time to decision
+    hint: time steps, lower is better
+    column: Time to decision (steps)
+    suffix: " steps"
+    format: number
+    max: 25
+    ticks:
+      - { at: 0, label: "0" }
+      - { at: 5, label: "5" }
+      - { at: 10, label: "10" }
+      - { at: 15, label: "15" }
+      - { at: 20, label: "20" }
+      - { at: 25, label: "25" }
+  - key: spikes
+    title: Spikes per input
+    hint: mean count, lower is better
+    column: Mean spikes per input
+    suffix: " spikes"
+    format: thousands
+    max: 70000
+    ticks:
+      - { at: 0, label: "0" }
+      - { at: 20000, label: "20K" }
+      - { at: 40000, label: "40K" }
+      - { at: 60000, label: "60K" }
+
+# "setting" is the hyperparameter of the reported run: the spike-penalty weight (λ) for
+# rate coding, and the target first-spike step (T_on) for temporal coding.
+datasets:
+  - name: MNIST
+    rate: { setting: "λ = 0", accuracy: "99.00", ttd: "25.00", spikes: "≈45,000" }
+    temporal: { setting: "T<sub>on</sub> = 6", accuracy: "94.67", ttd: "8.02", spikes: "32,881.3" }
+  - name: DVS Gesture
+    rate: { setting: "λ = 1e-6", accuracy: "41.08", ttd: "25.00", spikes: "40,707.2" }
+    temporal: { setting: "T<sub>on</sub> = 6", accuracy: "8.33", ttd: "15.00", spikes: "11,944.8" }
+  - name: SHD
+    rate: { setting: "λ = 3e-6", accuracy: "58.66", ttd: "25.00", spikes: "61,124.1" }
+    temporal: { setting: "T<sub>on</sub> = 6", accuracy: "42.36", ttd: "13.25", spikes: "27,571.4" }
+  - name: SSC
+    rate: { setting: "λ = 3e-6", accuracy: "29.69", ttd: "25.00", spikes: "44,771.6" }
+    temporal: { setting: "T<sub>on</sub> = 6", accuracy: "8.76", ttd: "15.31", spikes: "20,832.9" }
