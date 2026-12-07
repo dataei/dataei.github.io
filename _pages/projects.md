@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Research systems and engineering builds, from AI oversight to radios and robots.
+description: Research systems, engineering builds, and the teams behind them.
 nav: true
 nav_order: 3
-display_categories: [research, engineering]
+display_categories: [research, engineering, leadership]
 horizontal: false
 ---
 

@@ -76,15 +76,26 @@ latest_posts:
 selected_papers: true # includes a list of papers marked as "selected={true}"
 featured_projects: true # shows projects whose front matter has `featured: true`
 
-# Photo strip near the bottom of the page. Images live in assets/img/photos/.
+# Photo strip near the bottom of the page. Images live in assets/img/.
+# Add `wide: true` to a landscape photo so that it takes two columns.
 snapshots_title: snapshots
 snapshots:
+  - image: assets/img/slugbotics/slugbotics-team.jpg
+    alt: "Eight Slugbotics members at a booth with a robot arm, a small rover, and a drone on the table"
+    caption: "With the Slugbotics team at a campus event"
+    wide: true
   - image: assets/img/photos/navy-cockpit-denise.jpg
     alt: "Denise seated on the flight deck of a Navy aircraft"
     caption: "On the flight deck during an aircraft tour at Point Mugu"
   - image: assets/img/photos/immix-team.jpg
     alt: "Seven people in Immix caps standing outside an office building"
     caption: "With the Immix BioPharma team"
+  - image: assets/img/slugbotics/slugbotics-arm.jpg
+    alt: "A red 3D-printed robot arm on a green base, held open to show a servo inside one joint"
+    caption: "The Slugbotics arm with a joint cover off"
+  - image: assets/img/sdr/sdr-pluto-board.jpg
+    alt: "A hand holding an opened software-defined radio board with four antenna connectors"
+    caption: "Inside the software-defined radio from my Navy project"
   - image: assets/img/photos/hike-summit.jpg
     alt: "Denise sitting on a rocky summit above a valley at sunset"
     caption: "Golden hour on a summit hike"
@@ -99,7 +110,7 @@ I'm a senior in Robotics Engineering at UC Santa Cruz, working where natural lan
 
 I'm co-first author of an [IEEE ITSC 2025 paper](/publications/) with Ishaan Paranjape and Prof. Jim Whitehead. We built an LLM system that reasons about real driving scenarios, and along the way found that the benchmark's own reference answers were not always consistent with the scenario data. I presented the work in Gold Coast, Australia, and it is now the basis of my senior thesis. In 2026 I led the three-person team behind [CoT Watchdog](/projects/cot-watchdog/), an on-device monitor that reads an agent's chain of thought in real time and pauses for a human when the reasoning drifts.
 
-I also like building things that have to work outside a notebook. At the Naval Air Warfare Center Weapons Division I built [Game of Drones](/projects/game-of-drones/), a software-defined-radio training system with machine-learning anomaly detection. At Immix BioPharma I was the sole engineer on a logistics platform for CAR-T cell therapy clinical trials. Before that I was a Break Through Tech AI/ML Fellow at Cornell Tech and managed the Slugbotics autonomous arm team as it grew from under 10 members to more than 60.
+I also like building things that have to work outside a notebook. At the Naval Air Warfare Center Weapons Division I built [Game of Drones](/projects/game-of-drones/), a software-defined-radio training system with machine-learning anomaly detection. At Immix BioPharma I was the sole engineer on a logistics platform for CAR-T cell therapy clinical trials. Before that I was a Break Through Tech AI/ML Fellow at Cornell Tech and managed the [Slugbotics autonomous arm team](/projects/slugbotics-arm/) as it grew from under 10 members to more than 60.
 
 I'm a first-generation college student, and I care about bringing more people into engineering. I've run weekly workshops, mentored newer students, and taught a hands-on radio-frequency lesson to 40 high school students at a Navy STEM camp.
 

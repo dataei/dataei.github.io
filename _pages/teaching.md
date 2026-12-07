@@ -33,6 +33,10 @@ nav_order: 5
       <h3>Workshop lead, Slugbotics</h3>
       <p class="teaching-card-meta">UC Santa Cruz · 2024 to 2025</p>
       <p>As project manager of the autonomous arm team, I ran two workshops a week on CAD, Git, soldering, computer vision, and lab safety and machine certification. Over that time the team grew from under 10 members to more than 60.</p>
+      <p><a href="{{ '/projects/slugbotics-arm/' | relative_url }}">More about the arm team</a></p>
+    </div>
+    <div class="teaching-card-photo">
+      {% include figure.liquid path="assets/img/slugbotics/slugbotics-team.jpg" class="img-fluid rounded" zoomable=true sizes="(min-width: 768px) 260px, 95vw" alt="Eight Slugbotics members at a booth with a robot arm, a small rover, and a drone on the table" %}
     </div>
   </div>
 

@@ -6,20 +6,20 @@ Every push to `main` runs the **Deploy site** workflow, which builds the site an
 
 ## Where things live
 
-| To change this                                     | Edit this                                                              |
-| -------------------------------------------------- | ---------------------------------------------------------------------- |
-| Bio, headline numbers, research focus, photo strip | `_pages/about.md` (the lists are in the front matter at the top)       |
-| News items on the home page                        | `_news/` (one short Markdown file per item, the date is in the header) |
-| Publications                                       | `_bibliography/papers.bib`                                             |
-| Project pages and cards                            | `_projects/` (`featured: true` puts a project on the home page)        |
-| CV                                                 | `assets/json/resume.json`                                              |
-| Teaching page                                      | `_pages/teaching.md`                                                   |
-| Social links                                       | `_data/socials.yml`                                                    |
-| Repositories page                                  | `_data/repositories.yml`                                               |
-| Site title, description, link-preview image        | `_config.yml`                                                          |
-| Accent color and the custom home-page components   | `_sass/_custom.scss`                                                   |
-| Photos                                             | `assets/img/photos/`, `assets/img/sdr/`, `assets/img/projects/`        |
-| Videos                                             | `assets/video/`                                                        |
+| To change this                                     | Edit this                                                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Bio, headline numbers, research focus, photo strip | `_pages/about.md` (the lists are in the front matter at the top)                          |
+| News items on the home page                        | `_news/` (one short Markdown file per item, the date is in the header)                    |
+| Publications                                       | `_bibliography/papers.bib`                                                                |
+| Project pages and cards                            | `_projects/` (`featured: true` puts a project on the home page)                           |
+| CV                                                 | `assets/json/resume.json`                                                                 |
+| Teaching page                                      | `_pages/teaching.md`                                                                      |
+| Social links                                       | `_data/socials.yml`                                                                       |
+| Repositories page                                  | `_data/repositories.yml`                                                                  |
+| Site title, description, link-preview image        | `_config.yml`                                                                             |
+| Accent color and the custom home-page components   | `_sass/_custom.scss`                                                                      |
+| Photos                                             | `assets/img/photos/`, `assets/img/sdr/`, `assets/img/slugbotics/`, `assets/img/projects/` |
+| Videos                                             | `assets/video/`                                                                           |
 
 ## Adding things
 
@@ -27,9 +27,9 @@ Every push to `main` runs the **Deploy site** workflow, which builds the site an
 
 **A publication.** Add a BibTeX entry to `_bibliography/papers.bib`. Add `selected={true}` to show it on the home page, and use `†` after a surname to mark equal contribution.
 
-**A project.** Copy a file in `_projects/`. `category` decides whether it sits under research or engineering, `importance` sets the order, and `img` is the card image.
+**A project.** Copy a file in `_projects/`. `category` decides whether it sits under research, engineering, or leadership, `importance` sets the order, and `img` is the card image.
 
-**A photo.** Put it in `assets/img/photos/` and add it to the `snapshots` list in `_pages/about.md`. Strip location data first, for example with `convert in.jpg -auto-orient -strip -resize '1600x1600>' out.jpg`.
+**A photo.** Put it in `assets/img/photos/` and add it to the `snapshots` list in `_pages/about.md` (`wide: true` gives a landscape photo two columns). Strip location data first, for example with `convert in.jpg -auto-orient -strip -resize '1600x1600>' out.jpg`.
 
 **A resume PDF.** Put it in `assets/pdf/` and add `cv_pdf: your-file.pdf` to the header of `_pages/cv.md`. A download button appears on the CV page.
 
