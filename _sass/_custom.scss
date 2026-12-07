@@ -491,6 +491,32 @@ ol.pipeline {
   }
 }
 
+/* A landscape photo beside a portrait one. The column ratio is the ratio of their shapes
+   (1000 x 551 beside 4 x 5), which makes the two the same height. */
+.photo-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 2.27fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  margin: 1.25rem 0 1.5rem;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption.caption {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: left;
+  }
+}
+
 /* Figures taken from a paper keep their white background in both themes. */
 .paper-figures {
   display: grid;
@@ -541,6 +567,13 @@ ol.pipeline {
     aspect-ratio: 16 / 9;
     border: 0;
     border-radius: 8px;
+    background: #000;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
     background: #000;
   }
 
@@ -1178,8 +1211,16 @@ table.viz-table {
   .focus-areas,
   .research-findings,
   .project-aside,
-  .paper-figures {
+  .paper-figures,
+  .photo-duo {
     grid-template-columns: 1fr;
+  }
+
+  /* stacked, the portrait photo is cropped to a landscape so it does not fill the screen */
+  .photo-duo > div:last-child img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 35%;
   }
 
   .research-lead {
@@ -1205,6 +1246,12 @@ table.viz-table {
 @media (max-width: 575px) {
   .photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* three photos stay in one row, so none is left alone on a second line */
+  .photo-grid.photo-grid-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
   ol.pipeline {

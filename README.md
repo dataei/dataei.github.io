@@ -6,22 +6,22 @@ Every push to `main` runs the **Deploy site** workflow, which builds the site an
 
 ## Where things live
 
-| To change this                                     | Edit this                                                                                 |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Bio, headline numbers, research focus, photo strip | `_pages/about.md` (the lists are in the front matter at the top)                          |
-| News items on the home page                        | `_news/` (one short Markdown file per item, the date is in the header)                    |
-| Publications                                       | `_bibliography/papers.bib`                                                                |
-| Project pages and cards                            | `_projects/` (`featured: true` puts a project on the home page)                           |
-| CV                                                 | `assets/json/resume.json`                                                                 |
-| Teaching page                                      | `_pages/teaching.md`                                                                      |
-| Results chart on the spiking-networks page         | `_data/snn_results.yml` (the chart and its table are both drawn from this file)           |
-| Resume and talk slides                             | `assets/pdf/`                                                                             |
-| Social links                                       | `_data/socials.yml`                                                                       |
-| Repositories page                                  | `_data/repositories.yml`                                                                  |
-| Site title, description, link-preview image        | `_config.yml`                                                                             |
-| Accent color and the custom home-page components   | `_sass/_custom.scss`                                                                      |
-| Photos                                             | `assets/img/photos/`, `assets/img/sdr/`, `assets/img/slugbotics/`, `assets/img/projects/` |
-| Videos                                             | `assets/video/`                                                                           |
+| To change this                                     | Edit this                                                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Bio, headline numbers, research focus, photo strip | `_pages/about.md` (the lists are in the front matter at the top)                                              |
+| News items on the home page                        | `_news/` (one short Markdown file per item, the date is in the header)                                        |
+| Publications                                       | `_bibliography/papers.bib`                                                                                    |
+| Project pages and cards                            | `_projects/` (`featured: true` puts a project on the home page)                                               |
+| CV                                                 | `assets/json/resume.json`                                                                                     |
+| Teaching page                                      | `_pages/teaching.md`                                                                                          |
+| Results chart on the spiking-networks page         | `_data/snn_results.yml` (the chart and its table are both drawn from this file)                               |
+| Resume and talk slides                             | `assets/pdf/`                                                                                                 |
+| Social links                                       | `_data/socials.yml`                                                                                           |
+| Repositories page                                  | `_data/repositories.yml`                                                                                      |
+| Site title, description, link-preview image        | `_config.yml`                                                                                                 |
+| Accent color and the custom home-page components   | `_sass/_custom.scss`                                                                                          |
+| Photos                                             | `assets/img/photos/`, `assets/img/itsc/`, `assets/img/sdr/`, `assets/img/slugbotics/`, `assets/img/projects/` |
+| Videos                                             | `assets/video/`                                                                                               |
 
 ## Adding things
 

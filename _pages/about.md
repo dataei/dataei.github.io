@@ -80,6 +80,16 @@ featured_projects: true # shows projects whose front matter has `featured: true`
 # Add `wide: true` to a landscape photo so that it takes two columns.
 snapshots_title: snapshots
 snapshots:
+  - image: assets/img/itsc/itsc-presenting-wide.jpg
+    alt: "Denise at a podium beside a large screen showing a table of results from the talk"
+    caption: "Presenting our paper at IEEE ITSC 2025 in Gold Coast, Australia"
+    wide: true
+  - image: assets/img/itsc/itsc-banner.jpg
+    alt: "Denise standing beside an IEEE Intelligent Transportation Systems Society banner"
+    caption: "At ITSC 2025"
+  - image: assets/img/photos/navy-stem-camp-lesson.jpg
+    alt: "Denise smiling and holding a two-way radio while talking with students at the camp"
+    caption: "Teaching at the Navy STEM camp (U.S. Navy photo by Michael Smith)"
   - image: assets/img/slugbotics/slugbotics-team.jpg
     alt: "Eight Slugbotics members at a booth with a robot arm, a small rover, and a drone on the table"
     caption: "With the Slugbotics team at a campus event"
@@ -93,9 +103,9 @@ snapshots:
   - image: assets/img/slugbotics/slugbotics-arm.jpg
     alt: "A red 3D-printed robot arm on a green base, held open to show a servo inside one joint"
     caption: "The Slugbotics arm with a joint cover off"
-  - image: assets/img/photos/navy-stem-camp-lesson.jpg
-    alt: "Denise smiling and holding a two-way radio while talking with students at the camp"
-    caption: "Teaching at the Navy STEM camp (U.S. Navy photo by Michael Smith)"
+  - image: assets/img/sdr/sdr-pluto-board.jpg
+    alt: "A hand holding an opened software-defined radio board with four antenna connectors"
+    caption: "Inside the software-defined radio from my Navy project"
   - image: assets/img/photos/hike-summit.jpg
     alt: "Denise sitting on a rocky summit above a valley at sunset"
     caption: "Golden hour on a summit hike"
