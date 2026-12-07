@@ -113,8 +113,8 @@ ninja.data = [{
           section: "News",},{id: "news-taught-a-hands-on-software-defined-radio-lesson-to-40-high-school-students-at-the-same-navy-stem-camp-and-was-featured-in-a-u-s-navy-story",
           title: 'Taught a hands-on software-defined radio lesson to 40 high school students at the...',
           description: "",
-          section: "News",},{id: "news-wrapped-up-my-summer-at-nawcwd-by-presenting-game-of-drones-my-software-defined-radio-project-to-the-chief-engineers-hear-the-audio-demo",
-          title: 'Wrapped up my summer at NAWCWD by presenting Game of Drones, my software-defined...',
+          section: "News",},{id: "news-wrapped-up-my-summer-at-nawcwd-by-presenting-my-software-defined-radio-work-for-game-of-drones-to-the-chief-engineers-hear-the-audio-demo",
+          title: 'Wrapped up my summer at NAWCWD by presenting my software-defined-radio work for Game...',
           description: "",
           section: "News",},{id: "news-presented-our-paper-at-ieee-itsc-2025-in-gold-coast-australia-watch-the-q-amp-amp-a-see-the-slides-or-read-my-recap",
           title: 'Presented our paper at IEEE ITSC 2025 in Gold Coast, Australia. Watch the...',
@@ -123,7 +123,7 @@ ninja.data = [{
           title: 'Led the three-person team that built CoT Watchdog, a real-time chain-of-thought monitor for...',
           description: "",
           section: "News",},{id: "news-joined-immix-biopharma-as-an-ai-engineer-intern-to-build-nxc-scheduler-a-logistics-platform-for-car-t-cell-therapy-clinical-trials",
-          title: 'Joined Immix BioPharma as an AI Engineer Intern to build NXC Scheduler, a...',
+          title: 'Joined Immix Biopharma as an AI Engineer Intern to build NXC Scheduler, a...',
           description: "",
           section: "News",},{id: "news-started-as-an-ai-engineer-intern-at-krml-an-independent-community-radio-station-in-the-monterey-bay-area-building-a-language-model-system-that-turns-one-interview-into-a-newsletter-article-social-posts-and-a-radio-script",
           title: 'Started as an AI Engineer Intern at KRML, an independent community radio station...',
@@ -135,7 +135,7 @@ ninja.data = [{
               window.location.href = "/projects/cot-watchdog/";
             },},{id: "projects-game-of-drones",
           title: 'Game of Drones',
-          description: "A software-defined radio trainer for electronic warfare, with machine-learning anomaly detection. Built at the Naval Air Warfare Center.",
+          description: "The software-defined-radio layer I built for a Navy drone-training setup, with machine-learning anomaly detection. Naval Air Warfare Center, summer 2025.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/game-of-drones/";
             },},{id: "projects-a-spiking-neuron-in-verilog",
