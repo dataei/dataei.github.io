@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Game of Drones
-description: A software-defined radio trainer for electronic warfare, with machine-learning anomaly detection. Built at the Naval Air Warfare Center.
+description: The software-defined-radio layer I built for a Navy drone-training setup, with machine-learning anomaly detection. Naval Air Warfare Center, summer 2025.
 img: assets/img/sdr/sdr-bench.jpg
 importance: 1
 category: engineering

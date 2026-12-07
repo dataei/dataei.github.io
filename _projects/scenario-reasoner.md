@@ -11,7 +11,7 @@ featured: true
 <p class="project-meta">Undergraduate Researcher, co-first author · Augmented Design Lab, UC Santa Cruz · February to June 2025 · with Ishaan Paranjape and Prof. Jim Whitehead</p>
 
 <p class="project-links">
-  <a href="https://ishaan95.github.io/assets/Enhancing_Test_Scenario_Reasoning_in_Language_Models_Final_final2.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Paper</a>
+  <a href="https://ieeexplore.ieee.org/document/11423810"><i class="ai ai-ieee" aria-hidden="true"></i> Paper on IEEE Xplore</a>
   <a href="{{ '/assets/pdf/ataei-itsc2025-slides.pdf' | relative_url }}"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i> Talk slides</a>
   <a href="#talk"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Talk and Q&amp;A</a>
   <a href="https://github.com/AugmentedDesignLab/CarPlanningProblemGen"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
@@ -36,7 +36,7 @@ Cruzway Scenario Reasoner is a set of prompting methods for answering questions 
 - **Model-based planning.** The model writes a PDDL domain and problem for the scenario, a syntax checker validates them, and a symbolic planner solves the problem.
 - **LLM-as-a-judge evaluation.** One judge grades each answer against the reference answer, and another checks how well the generated PDDL covers the scenario.
 
-My part was the chain-of-thought half of the system, the scoring of the judge's grades by their lower quartile, and the audit of the benchmark's answer key.
+Ishaan Paranjape led the planning half. I built the chain-of-thought half: zero- to six-shot prompting for GPT-4o-mini, scoring by the lower quartile of the judge's grades instead of the mean, and negative prompts distilled from all 283 judge explanations, which I read by hand. I also proposed the audit of the benchmark's own reference answers, which Ishaan and I built together.
 
 <div class="paper-figures">
   <div class="paper-figure">
@@ -58,8 +58,8 @@ My part was the chain-of-thought half of the system, the scoring of the judge's 
 ## What we found
 
 - The model's mistakes were consistent in kind: overcomplicating the analysis, making assumptions the scenario did not support, and misreading how vehicles were moving.
-- Negative prompts helped on some questions and hurt on others, so they are not a free improvement.
-- **The reference answers were not always right.** Running the judge on the dataset's own ground truth surfaced a reference answer that contradicted its scenario, for example by saying a stationary vehicle would follow the ego vehicle. A very low judge score can be a sign that the answer key is wrong, not the model.
+- Negative prompts written from the judge's explanations doubled the lower-quartile score on the most complex scenarios, from 3.0 to 6.0 out of 10. On some medium-complexity scenarios the same prompts lowered scores, so they are not a free improvement.
+- **The reference answers were not always right.** When we graded the dataset's own reference answers, four of the fifteen scored below 5 out of 10 for consistency with their own scenario, and we confirmed each one by hand. One said that a stationary vehicle in another lane would follow ours. A very low judge score can be a sign that the answer key is wrong, not the model.
 
 That last finding changed how I think about evaluation. An aggregate score treats the answer key as settled, and reading individual reasoning traces is what showed it was not. It is the idea behind my later work on [CoT Watchdog]({{ '/projects/cot-watchdog/' | relative_url }}) and my senior thesis.
 
@@ -85,4 +85,4 @@ I presented the paper in Gold Coast in November 2025 and took questions afterwar
 
 ## Paper
 
-<p class="project-reference">D. Ataei†, I. Paranjape†, and J. Whitehead. <em>Enhancing Autonomous Vehicle Test Scenario Reasoning in Language Models.</em> 2025 IEEE 28th International Conference on Intelligent Transportation Systems (ITSC), Gold Coast, Australia, November 2025. <span class="project-reference-note">† Equal contribution.</span> <a href="{{ '/assets/pdf/ataei-itsc2025-slides.pdf' | relative_url }}">Slides from the talk (PDF)</a>.</p>
+<p class="project-reference">D. Ataei†, I. Paranjape†, and J. Whitehead. <em>Enhancing Autonomous Vehicle Test Scenario Reasoning in Language Models.</em> 2025 IEEE 28th International Conference on Intelligent Transportation Systems (ITSC), Gold Coast, Australia, November 2025, pp. 3827–3834. doi:&nbsp;<a href="https://doi.org/10.1109/ITSC60802.2025.11423810">10.1109/ITSC60802.2025.11423810</a>. <span class="project-reference-note">† Equal contribution.</span> <a href="https://ieeexplore.ieee.org/document/11423810">Read it on IEEE Xplore</a> · <a href="{{ '/assets/pdf/ataei-itsc2025-slides.pdf' | relative_url }}">Slides from the talk (PDF)</a>.</p>
