@@ -1,0 +1,19 @@
+{% comment %}
+  Photo strip on the home page.
+  Edit the `snapshots` list in the front matter of _pages/about.md.
+{% endcomment %}
+<div class="snapshots">
+  {% for shot in page.snapshots %}
+    <div class="snapshot">
+      {%
+        include figure.liquid
+        path=shot.image
+        alt=shot.alt
+        caption=shot.caption
+        class="snapshot-img"
+        sizes="(min-width: 930px) 220px, 45vw"
+        zoomable=true
+      %}
+    </div>
+  {% endfor %}
+</div>

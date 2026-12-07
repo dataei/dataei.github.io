@@ -1,0 +1,47 @@
+---
+layout: page
+title: Cruzway Scenario Reasoner
+description: How well do language models reason about real driving scenarios, and what do benchmark scores hide? Published at IEEE ITSC 2025.
+img: assets/img/projects/scenario-reasoner.png
+importance: 2
+category: research
+featured: true
+---
+
+<p class="project-meta">Undergraduate Researcher, co-first author · Augmented Design Lab, UC Santa Cruz · February to June 2025 · with Ishaan Paranjape and Prof. Jim Whitehead</p>
+
+<p class="project-links">
+  <a href="https://ishaan95.github.io/assets/Enhancing_Test_Scenario_Reasoning_in_Language_Models_Final_final2.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Paper</a>
+  <a href="https://github.com/AugmentedDesignLab/CarPlanningProblemGen"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+</p>
+
+Before an autonomous vehicle can be trusted, it has to be tested against an enormous range of traffic situations, and language models are a promising way to generate and reason about those situations. This project asked how good that reasoning actually is. The result was my first publication, which I presented at IEEE ITSC 2025 in Gold Coast, Australia.
+
+{% include figure.liquid loading="eager" path="assets/img/projects/scenario-reasoner.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Diagram: a driving scenario is answered by two prompting routes and then scored by a judge model" caption="A driving scenario goes through two reasoning routes. A separate judge model scores each answer against the reference." %}
+
+## What we built
+
+Cruzway Scenario Reasoner is a set of prompting methods for answering questions about vehicle interactions:
+
+- **Chain-of-thought prompting** with few-shot examples, plus long and short negative prompts that tell the model what to avoid.
+- **Model-based planning.** The model writes a PDDL domain and problem for the scenario, a syntax checker validates them, and a symbolic planner solves the problem.
+- **LLM-as-a-judge evaluation.** One judge grades each answer against the reference answer, and another checks how well the generated PDDL covers the scenario.
+
+## How we tested it
+
+- **Data:** the Waymo Open Motion Dataset – Reasoning (WOMD-Reasoning), which pairs real driving scenarios with questions and reference answers.
+- **Scenarios:** 15, sampled across small, medium, and large scenario files.
+- **Models:** GPT-4o-mini as the model under test, GPT-4.1 for PDDL generation and prompt refinement, and DeepSeek-V3 as the correctness judge.
+- **Scale:** 60 experiments across zero-, two-, four-, and six-shot prompting, and 283 paragraphs of judge explanations read and categorized.
+
+## What we found
+
+- The model's mistakes were consistent in kind: overcomplicating the analysis, making assumptions the scenario did not support, and misreading how vehicles were moving.
+- Negative prompts helped on some questions and hurt on others, so they are not a free improvement.
+- **The reference answers were not always right.** Running the judge on the dataset's own ground truth surfaced a reference answer that contradicted its scenario, for example by saying a stationary vehicle would follow the ego vehicle. A very low judge score can be a sign that the answer key is wrong, not the model.
+
+That last finding changed how I think about evaluation. An aggregate score treats the answer key as settled, and reading individual reasoning traces is what showed it was not. It is the idea behind my later work on [CoT Watchdog]({{ '/projects/cot-watchdog/' | relative_url }}) and my senior thesis.
+
+## Paper
+
+<p class="project-reference">D. Ataei†, I. Paranjape†, and J. Whitehead. <em>Enhancing Autonomous Vehicle Test Scenario Reasoning in Language Models.</em> 2025 IEEE 28th International Conference on Intelligent Transportation Systems (ITSC), Gold Coast, Australia, November 2025. <span class="project-reference-note">† Equal contribution.</span></p>

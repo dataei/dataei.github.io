@@ -12,6 +12,32 @@ layout: default
       {% endif %}
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
+    {% if page.status or page.quick_links %}
+      <div class="home-meta">
+        {% if page.status %}
+          <span class="home-status">{{ page.status }}</span>
+        {% endif %}
+        {% for link in page.quick_links %}
+          {% if link.url contains '://' %}
+            {% assign quick_link_url = link.url %}
+          {% else %}
+            {% assign quick_link_url = link.url | relative_url %}
+          {% endif %}
+          <a class="home-link" href="{{ quick_link_url }}"><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if page.epigraph %}
+      <blockquote class="home-epigraph">
+        {% if page.epigraph.original %}
+          <p class="home-epigraph-original" lang="{{ page.epigraph.original_lang | default: 'fa' }}" dir="rtl">{{ page.epigraph.original }}</p>
+        {% endif %}
+        <p class="home-epigraph-text">{{ page.epigraph.text }}</p>
+        {% if page.epigraph.author %}
+          <footer class="home-epigraph-author">{{ page.epigraph.author }}</footer>
+        {% endif %}
+      </blockquote>
+    {% endif %}
   </header>
 
   <article>
@@ -40,6 +66,17 @@ layout: default
 
     <div class="clearfix">{{ content }}</div>
 
+    <!-- Highlights -->
+    {% if page.highlights %}
+      {% include highlights.liquid %}
+    {% endif %}
+
+    <!-- Research focus -->
+    {% if page.focus_areas %}
+      <h2>research focus</h2>
+      {% include focus_areas.liquid %}
+    {% endif %}
+
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2>
@@ -62,6 +99,20 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
       </h2>
       {% include selected_papers.liquid %}
+    {% endif %}
+
+    <!-- Featured projects -->
+    {% if page.featured_projects %}
+      <h2>
+        <a href="{{ '/projects/' | relative_url }}" style="color: inherit">featured projects</a>
+      </h2>
+      {% include featured_projects.liquid %}
+    {% endif %}
+
+    <!-- Snapshots -->
+    {% if page.snapshots %}
+      <h2>{{ page.snapshots_title | default: 'snapshots' }}</h2>
+      {% include snapshots.liquid %}
     {% endif %}
 
     <!-- Social -->

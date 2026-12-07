@@ -3,38 +3,104 @@ layout: about
 title: about
 permalink: /
 subtitle: >
-  <a href="https://www.ucsc.edu/">University of California, Santa Cruz</a>
-  <p>"در نومیدی بسی امید است ، پایان شب سیه ، سپید است. - نظامی گنجوی"<p/>
-  <p>"In despair, there is much hope; the end of the dark night is a bright day." - Nizami Ganjavi</p>
+  Natural language processing and AI reliability · B.S. Robotics Engineering, <a href="https://www.ucsc.edu/">UC Santa Cruz</a>
+
+# Short status line shown as a pill under the name. Delete it once it no longer applies.
+status: "Applying to master's programs for Fall 2027"
+
+# Buttons under the name. Icons are Font Awesome class names.
+quick_links:
+  - label: Research
+    url: /research/
+    icon: "fa-solid fa-flask"
+  - label: CV
+    url: /cv/
+    icon: "fa-solid fa-file-lines"
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=Tqvl1j0AAAAJ&hl=en
+    icon: "ai ai-google-scholar"
+  - label: GitHub
+    url: https://github.com/dataei
+    icon: "fa-brands fa-github"
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/denise-ataei/
+    icon: "fa-brands fa-linkedin"
+
+# Quote shown under the name. Delete this block to hide it.
+epigraph:
+  original: "در نومیدی بسی امید است، پایان شب سیه، سپید است."
+  original_lang: fa
+  text: "In despair, there is much hope; the end of the dark night is a bright day."
+  author: "Nizami Ganjavi"
 
 profile:
   align: right
-  image: pfp.png
+  image: pfp.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>denise.ataei1010@gmail.com</p>
- #   <p>123 your address street</p>
- #   <p>Your City, State 12345</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: false # includes social icons at the bottom of the page
+# Headline numbers under the bio. Add, remove, or reorder freely.
+highlights:
+  - figure: "ITSC 2025"
+    label: "Co-first author at the IEEE International Conference on Intelligent Transportation Systems"
+  - figure: "1 of 250"
+    label: "UC Santa Cruz College Scholars, selected from nearly 80,000 applicants"
+  - figure: "10 → 60+"
+    label: "Members on the robotics team I managed at Slugbotics"
+  - figure: "40"
+    label: "High school students in the radio lesson I taught at a Navy STEM camp"
+
+# Research-focus tiles. Icons are Font Awesome class names (https://fontawesome.com/search?o=r&m=free).
+focus_areas:
+  - icon: "fa-solid fa-diagram-project"
+    title: "Reasoning reliability"
+    text: "Finding where language-model reasoning breaks, including errors that aggregate benchmark scores hide."
+  - icon: "fa-solid fa-scale-balanced"
+    title: "Trustworthy evaluation"
+    text: "Auditing benchmarks and their answer keys, so that a score means what we think it means."
+  - icon: "fa-solid fa-eye"
+    title: "Agent oversight"
+    text: "Real-time monitors that check an AI agent's claims against evidence before it acts."
 
 announcements:
-  enabled: false # includes a list of news items
+  enabled: true # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  limit: 6 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
   enabled: false
   scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit:  # leave blank to include all the blog posts
+  limit: # leave blank to include all the blog posts
+
+selected_papers: true # includes a list of papers marked as "selected={true}"
+featured_projects: true # shows projects whose front matter has `featured: true`
+
+# Photo strip near the bottom of the page. Images live in assets/img/photos/.
+snapshots_title: snapshots
+snapshots:
+  - image: assets/img/photos/navy-cockpit-denise.jpg
+    alt: "Denise seated on the flight deck of a Navy aircraft"
+    caption: "On the flight deck during an aircraft tour at Point Mugu"
+  - image: assets/img/photos/immix-team.jpg
+    alt: "Seven people in Immix caps standing outside an office building"
+    caption: "With the Immix BioPharma team"
+  - image: assets/img/photos/hike-summit.jpg
+    alt: "Denise sitting on a rocky summit above a valley at sunset"
+    caption: "Golden hour on a summit hike"
+  - image: assets/img/photos/hike-scramble.jpg
+    alt: "Denise climbing a rock face toward a cave"
+    caption: "Scrambling up to a cave"
+
+social: true # includes social icons at the bottom of the page
 ---
 
-3rd year Robotics Engineering student at UC Santa Cruz with a focus on AI and autonomous technologies. I’ve worked on software-defined radios and frequency jamming at the Naval Air Warfare Center. I have contributed to autonomous vehicle research involving LLMs and sensor robustness, and was an AI/ML Fellow at Cornell Tech. I’ve led multidisciplinary teams, published research, and enjoy building intelligent systems that bridge software and hardware. Always open to connecting over robotics, machine learning, or research collaborations. 
+I'm a senior in Robotics Engineering at UC Santa Cruz, working where natural language processing meets AI reliability. My research starts from a simple question: when an AI system explains its reasoning, how do we know the explanation is true? I study how language models reason, where that reasoning breaks down, and how to build monitors that check an AI agent's claims against evidence before it acts.
 
-Reach me via [LinkedIn](https://www.linkedin.com/in/denise-ataei/) or email. Feel free to also check out my [Google Scholar](https://scholar.google.com/citations?user=Tqvl1j0AAAAJ&hl=en)!
+I'm co-first author of an [IEEE ITSC 2025 paper](/publications/) with Ishaan Paranjape and Prof. Jim Whitehead. We built an LLM system that reasons about real driving scenarios, and along the way found that the benchmark's own reference answers were not always consistent with the scenario data. I presented the work in Gold Coast, Australia, and it is now the basis of my senior thesis. In 2026 I led the three-person team behind [CoT Watchdog](/projects/cot-watchdog/), an on-device monitor that reads an agent's chain of thought in real time and pauses for a human when the reasoning drifts.
 
-<h2>Latest Posts</h2>
-<div class="latest-posts-scroll">
-  {% include latest_posts.html %}
-</div>
+I also like building things that have to work outside a notebook. At the Naval Air Warfare Center Weapons Division I built [Game of Drones](/projects/game-of-drones/), a software-defined-radio training system with machine-learning anomaly detection. At Immix BioPharma I was the sole engineer on a logistics platform for CAR-T cell therapy clinical trials. Before that I was a Break Through Tech AI/ML Fellow at Cornell Tech and managed the Slugbotics autonomous arm team as it grew from under 10 members to more than 60.
+
+I'm a first-generation college student, and I care about bringing more people into engineering. I've run weekly workshops, mentored newer students, and taught a hands-on radio-frequency lesson to 40 high school students at a Navy STEM camp.
+
+I'm applying to master's programs for Fall 2027 to keep doing this work. My [research page](/research/) describes what I have found so far and what I want to study next.
